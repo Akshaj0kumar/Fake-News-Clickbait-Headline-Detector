@@ -584,6 +584,185 @@
       .results-grid { grid-template-columns: 1fr; }
       nav { flex-direction: column; gap: 14px; text-align: center; }
     }
+
+    /* Tab Navigation Bar */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      padding: 14px 6vw 0;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      padding: 10px 20px;
+      color: var(--ivory-dim);
+      font: 500 14px 'Jost', sans-serif;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--ivory);
+      background: rgba(247, 233, 214, 0.06);
+    }
+    .tab-btn.active {
+      color: var(--ivory);
+      background: var(--card-bg);
+      border-color: var(--card-border);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(247, 233, 214, 0.14);
+      color: var(--ivory);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Sub-pages (Dashboard, History, Models, Providers) */
+    .page-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4vh 6vw 8vh;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .page-title {
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      font-size: clamp(34px, 4vw, 52px);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .page-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--ivory-dim);
+      margin-top: 6px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      backdrop-filter: blur(10px);
+    }
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ivory-dim);
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-family: 'Anton', sans-serif;
+      font-size: 46px;
+      line-height: 1;
+    }
+    .stat-note {
+      font-size: 12px;
+      color: var(--ivory-dim);
+      margin-top: 8px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .toolbar .form-control {
+      max-width: 340px;
+      padding: 9px 14px;
+    }
+    .history-list {
+      display: grid;
+      gap: 14px;
+    }
+    .history-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .history-headline {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .history-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ivory-dim);
+    }
+    .badge-pill {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: rgba(247, 233, 214, 0.08);
+    }
+    .badge-good { border-color: rgba(16,185,129,0.5); color: #6ee7b7; background: rgba(16,185,129,0.12); }
+    .badge-warn { border-color: rgba(245,158,11,0.5); color: #fcd34d; background: rgba(245,158,11,0.12); }
+    .badge-bad  { border-color: rgba(239,68,68,0.5); color: #fca5a5; background: rgba(239,68,68,0.14); }
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--card-bg);
+      border: 1px dashed var(--line);
+      border-radius: 22px;
+      color: var(--ivory-dim);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(247, 233, 214, 0.1);
+      font-size: 14px;
+    }
+    .kv-row span { color: var(--ivory-dim); }
   </style>
 </head>
 <body>
@@ -606,7 +785,17 @@
     </div>
   </nav>
 
-  <!-- Main Content -->
+  <!-- Tab Navigation -->
+  <div class="tab-bar" role="tablist" aria-label="Verity sections">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="analyze">Analyzer</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="history">History <span class="tab-count" id="historyCountBadge">0</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="models">Models &amp; Data</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="providers">LLM Providers</button>
+  </div>
+
+  <!-- TAB 1: Analyzer -->
+  <div id="tab-analyze" class="tab-panel active">
   <main>
     <section>
       <h1>READ<br>BETWEEN<br>THE LINES</h1>
@@ -727,6 +916,148 @@
       </div>
     </section>
   </main>
+  </div>
+
+  <!-- TAB 2: Dashboard -->
+  <div id="tab-dashboard" class="tab-panel">
+    <div class="page-wrap">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Intelligence Dashboard</h2>
+          <p class="page-sub">Live summary of your local verification session and model baselines.</p>
+        </div>
+        <button class="pill-btn" id="dashGoAnalyzeBtn">New Analysis →</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Analyses</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-note">Stored locally in browser</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">High Misinfo Risk (&ge;60%)</div>
+          <div class="stat-value" id="statMisinfo" style="color:#fca5a5;">0</div>
+          <div class="stat-note">Headlines flagged for veracity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Clickbait Detected (&ge;60%)</div>
+          <div class="stat-value" id="statClickbait" style="color:#fcd34d;">0</div>
+          <div class="stat-note">Sensational or bait framing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Credibility</div>
+          <div class="stat-value" id="statAvgCred" style="color:#6ee7b7;">—</div>
+          <div class="stat-note">Across analyzed headlines</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <h3 class="card-title">Recent Activity</h3>
+          <p class="card-desc">Latest headlines checked in this browser.</p>
+          <div id="dashRecent"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Active Dual-Head Models</h3>
+          <p class="card-desc">Currently loaded inference heads in Flask backend.</p>
+          <div class="kv-row"><span>Clickbait Head</span><b>TF-IDF (1-2g) + 8 Cues + LogReg</b></div>
+          <div class="kv-row"><span>Clickbait Vocabulary</span><b>7,969 n-grams (61.3 KB .json.gz)</b></div>
+          <div class="kv-row"><span>Misinformation Head</span><b>TF-IDF (1-2g) + 8 Cues + LogReg</b></div>
+          <div class="kv-row"><span>Misinfo Vocabulary</span><b>212,180 n-grams (2.06 MB .json.gz)</b></div>
+          <div class="kv-row"><span>Explainability</span><b>Word-Level Occlusion + 8 Linguistic Cues</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: History -->
+  <div id="tab-history" class="tab-panel">
+    <div class="page-wrap">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Analysis History</h2>
+          <p class="page-sub">Search, filter, reload, or export previously analyzed headlines.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="pill-btn" id="exportJsonBtn">Export JSON</button>
+          <button class="pill-btn" id="exportCsvBtn">Export CSV</button>
+          <button class="pill-btn" id="clearHistoryBtn" style="border-color:rgba(239,68,68,0.5);color:#fca5a5;">Clear History</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="historySearch" class="form-control" placeholder="Search headlines...">
+        <select id="historyFilter" class="form-control" style="max-width:220px;">
+          <option value="all">All Verdicts</option>
+          <option value="credible">High Credibility (&ge;70%)</option>
+          <option value="caution">Caution (40%–69%)</option>
+          <option value="risk">High Risk (&lt;40%)</option>
+        </select>
+      </div>
+
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Models & Data -->
+  <div id="tab-models" class="tab-panel">
+    <div class="page-wrap">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Models &amp; Datasets</h2>
+          <p class="page-sub">Verified architecture, feature engineering, and dataset inventory.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <h3 class="card-title">Clickbait Classifier</h3>
+          <p class="card-desc">Detects curiosity gaps, listicles, and sensationalist framing.</p>
+          <div class="kv-row"><span>Artifact</span><b>models/clickbait.json.gz</b></div>
+          <div class="kv-row"><span>Architecture</span><b>TF-IDF (1-2g, sublinear TF, L2) + LogReg</b></div>
+          <div class="kv-row"><span>Vocabulary Size</span><b>7,969 features + 8 cues</b></div>
+          <div class="kv-row"><span>Source Dataset</span><b>data/clickbait_data.csv (1,600 rows; 1,107 unique)</b></div>
+          <div class="kv-row"><span>Note</span><b>Model-based risk score, not proof</b></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Misinformation Classifier</h3>
+          <p class="card-desc">Detects linguistic signatures associated with fake/misleading news.</p>
+          <div class="kv-row"><span>Artifact</span><b>models/misinfo.json.gz</b></div>
+          <div class="kv-row"><span>Architecture</span><b>TF-IDF (1-2g, sublinear TF, L2) + LogReg</b></div>
+          <div class="kv-row"><span>Vocabulary Size</span><b>212,180 features + 8 cues</b></div>
+          <div class="kv-row"><span>Sample Data</span><b>sample_fake.csv (100) + sample_true.csv (100)</b></div>
+          <div class="kv-row"><span>Full Training Ref</span><b>ISOT Fake News (44,898 articles, external)</b></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">8 Linguistic Manipulation Cues</h3>
+          <p class="card-desc">Deterministic syntactic &amp; psychological cues from nlp_utils.py.</p>
+          <div class="kv-row"><span>1–4</span><b>Starts with number, ?, !, ALL-CAPS words</b></div>
+          <div class="kv-row"><span>5–8</span><b>Sensational words, you/your, curiosity gap, length</b></div>
+          <div class="kv-row"><span>Explainability</span><b>Word-level probability drop via occlusion</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: LLM Providers -->
+  <div id="tab-providers" class="tab-panel">
+    <div class="page-wrap">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">LLM Providers</h2>
+          <p class="page-sub">Configure forensic reasoning backends or run 100% offline.</p>
+        </div>
+        <button class="cta-btn" id="openSettingsFromTabBtn" style="padding:10px 22px;font-size:14px;">
+          <span>Configure Active Provider</span>
+        </button>
+      </div>
+
+      <div id="providersGrid" class="info-grid"></div>
+    </div>
+  </div>
 
   <!-- LLM / API Settings Modal -->
   <div class="modal-overlay" id="settingsModal">
@@ -771,6 +1102,206 @@
 
   <script>
     const $ = id => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Tab switching
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+      if (tabName === "dashboard") renderDashboard();
+      if (tabName === "history") renderHistory();
+      if (tabName === "providers") loadProvidersTab();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    $("dashGoAnalyzeBtn").onclick = () => switchTab("analyze");
+    $("openSettingsFromTabBtn").onclick = () => $("settingsModal").style.display = "grid";
+
+    // History persistence
+    const HISTORY_KEY = "verity_history_v1";
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+    function saveHistory(items) {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 100)));
+      $("historyCountBadge").textContent = items.length;
+    }
+    function addHistoryEntry(headline, data) {
+      const items = getHistory();
+      items.unshift({
+        id: Date.now(),
+        timestamp: new Date().toISOString(),
+        headline,
+        credibility: data.credibility,
+        clickbait: data.clickbait,
+        misinfo: data.misinfo,
+        provider: (data.llm && data.llm.provider_used) || "Built-in",
+        data
+      });
+      saveHistory(items);
+    }
+
+    function verdictBadge(cred) {
+      if (cred >= 70) return `<span class="badge-pill badge-good">High Credibility (${cred}%)</span>`;
+      if (cred >= 40) return `<span class="badge-pill badge-warn">Caution (${cred}%)</span>`;
+      return `<span class="badge-pill badge-bad">High Risk (${cred}%)</span>`;
+    }
+
+    function renderDashboard() {
+      const items = getHistory();
+      const total = items.length;
+      const misinfoCount = items.filter(i => i.misinfo >= 60).length;
+      const clickbaitCount = items.filter(i => i.clickbait >= 60).length;
+      const avgCred = total ? Math.round(items.reduce((s, i) => s + i.credibility, 0) / total) + "%" : "—";
+
+      $("statTotal").textContent = total;
+      $("statMisinfo").textContent = misinfoCount;
+      $("statClickbait").textContent = clickbaitCount;
+      $("statAvgCred").textContent = avgCred;
+
+      const recent = items.slice(0, 5);
+      $("dashRecent").innerHTML = recent.length
+        ? recent.map(i => `
+            <div class="kv-row" style="align-items:center;">
+              <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%;">${escapeHtml(i.headline)}</div>
+              ${verdictBadge(i.credibility)}
+            </div>
+          `).join("")
+        : `<p style="color:var(--ivory-dim);font-size:14px;">No analyses recorded yet. Run a headline in the Analyzer tab.</p>`;
+    }
+
+    function renderHistory() {
+      const q = ($("historySearch").value || "").trim().toLowerCase();
+      const f = $("historyFilter").value;
+      const items = getHistory().filter(i => {
+        if (q && !i.headline.toLowerCase().includes(q)) return false;
+        if (f === "credible" && i.credibility < 70) return false;
+        if (f === "caution" && (i.credibility < 40 || i.credibility >= 70)) return false;
+        if (f === "risk" && i.credibility >= 40) return false;
+        return true;
+      });
+
+      if (!items.length) {
+        $("historyList").innerHTML = `<div class="empty-state">No matching analyses found.</div>`;
+        return;
+      }
+
+      $("historyList").innerHTML = items.map(i => `
+        <div class="history-item">
+          <div style="flex:1;min-width:240px;">
+            <div class="history-headline">${escapeHtml(i.headline)}</div>
+            <div class="history-meta">
+              ${verdictBadge(i.credibility)}
+              <span class="badge-pill">Clickbait: ${i.clickbait}%</span>
+              <span class="badge-pill">Misinfo: ${i.misinfo}%</span>
+              <span>${escapeHtml(i.provider)}</span>
+              <span>${new Date(i.timestamp).toLocaleString()}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="pill-btn" onclick="loadFromHistory(${i.id})">Load</button>
+            <button class="pill-btn" onclick="deleteHistory(${i.id})" style="border-color:rgba(239,68,68,0.4);color:#fca5a5;">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.loadFromHistory = function(id) {
+      const item = getHistory().find(i => i.id === id);
+      if (!item) return;
+      $("h").value = item.headline;
+      displayAnalysisResult(item.headline, item.data);
+      switchTab("analyze");
+    };
+
+    window.deleteHistory = function(id) {
+      const items = getHistory().filter(i => i.id !== id);
+      saveHistory(items);
+      renderHistory();
+    };
+
+    $("historySearch").addEventListener("input", renderHistory);
+    $("historyFilter").addEventListener("change", renderHistory);
+    $("clearHistoryBtn").onclick = () => {
+      saveHistory([]);
+      renderHistory();
+    };
+    $("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(getHistory(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "verity-history.json";
+      a.click();
+    };
+    $("exportCsvBtn").onclick = () => {
+      const rows = [["timestamp", "headline", "credibility", "clickbait", "misinfo", "provider"]];
+      getHistory().forEach(i => rows.push([
+        i.timestamp,
+        `"${String(i.headline).replace(/"/g, '""')}"`,
+        i.credibility,
+        i.clickbait,
+        i.misinfo,
+        `"${String(i.provider).replace(/"/g, '""')}"`
+      ]));
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "verity-history.csv";
+      a.click();
+    };
+
+    async function loadProvidersTab() {
+      const activeProv = localStorage.getItem("verity_provider") || "offline";
+      try {
+        const res = await fetch("/api/providers");
+        const data = await res.json();
+        const providers = data.providers || {};
+        $("providersGrid").innerHTML = Object.entries(providers).map(([key, info]) => {
+          const isSelected = key === activeProv;
+          return `
+            <div class="card" style="${isSelected ? 'border-color:var(--ivory);' : ''}">
+              <h3 class="card-title">${escapeHtml(info.name || key)}</h3>
+              <p class="card-desc">Provider ID: <code>${escapeHtml(key)}</code></p>
+              <div class="kv-row"><span>Default Model</span><b>${escapeHtml(info.model || 'N/A')}</b></div>
+              ${info.endpoint ? `<div class="kv-row"><span>Endpoint</span><b>${escapeHtml(info.endpoint)}</b></div>` : ""}
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+                ${isSelected ? '<span class="badge-pill badge-good">Active</span>' : '<span class="badge-pill">Available</span>'}
+                <button class="pill-btn" onclick="selectProviderQuick('${escapeHtml(key)}')">Use Provider</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        $("providersGrid").innerHTML = `<div class="empty-state">Could not load providers: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    window.selectProviderQuick = function(key) {
+      $("providerSelect").value = key;
+      $("modelInput").value = DEFAULT_MODELS[key] || "";
+      updateSettingsVisibility(key);
+      $("settingsModal").style.display = "grid";
+    };
 
     // Default models per provider
     const DEFAULT_MODELS = {
@@ -898,56 +1429,8 @@
           return;
         }
 
-        // 1. Update Gauge & Bars
-        $("cred").textContent = data.credibility;
-        $("arc").style.strokeDashoffset = 283 * (1 - data.credibility / 100);
-        $("verdict").textContent = data.credibility >= 70 ? "High Credibility" : data.credibility >= 40 ? "Caution Advised" : "High Misinformation Risk";
-
-        $("cbv").textContent = data.clickbait + "%";
-        $("cbb").style.width = data.clickbait + "%";
-
-        $("miv").textContent = data.misinfo + "%";
-        $("mib").style.width = data.misinfo + "%";
-
-        // 2. LLM Forensic Results
-        const llm = data.llm || {};
-        $("llmProviderName").textContent = llm.provider_used || "AI Reasoning";
-        $("llmVerdict").textContent = llm.verdict_summary || "Analysis completed.";
-
-        $("llmTactics").innerHTML = (llm.manipulation_tactics || []).map(t =>
-          `<span class="tactic-tag">${t}</span>`
-        ).join("") || "<em>None identified</em>";
-
-        $("llmClaims").innerHTML = (llm.claims_to_verify || []).map(c =>
-          `<li>${c}</li>`
-        ).join("") || "<li>Verify with primary sources</li>";
-
-        $("llmFactGuide").textContent = llm.fact_check_guide || "Cross-check with Reuters or AP News.";
-        $("llmRewrite").textContent = `"${llm.objective_rewrite || headline}"`;
-
-        // 3. Occlusion Highlighted Words
-        $("hl").innerHTML = (data.words || []).map(w => {
-          const a = Math.max(0, w.cb);
-          const b = Math.max(0, w.mi);
-          const weight = Math.min(1, Math.max(a, b) * 3.5);
-          const bg = a >= b ? `rgba(245, 158, 11, ${weight.toFixed(2)})` : `rgba(239, 68, 68, ${weight.toFixed(2)})`;
-          const textCol = weight > 0.45 ? "#1a0408" : "inherit";
-          return `<span style="background:${bg};color:${textCol}">${w.w.replace(/</g, "&lt;")}</span>`;
-        }).join(" ");
-
-        // 4. Linguistic Cues
-        $("cues").innerHTML = (data.cues || []).map(c => `
-          <div class="cue-item">
-            <span>${c.name}</span>
-            <div style="display:flex;align-items:center;">
-              <div class="cue-bar"><div style="width:${Math.round(c.value * 100)}%;"></div></div>
-              <b>${c.value}</b>
-            </div>
-          </div>
-        `).join("");
-
-        $("out").style.display = "grid";
-        $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+        displayAnalysisResult(headline, data);
+        addHistoryEntry(headline, data);
 
       } catch (err) {
         $("err").textContent = "Network error: " + err.message;
@@ -955,6 +1438,59 @@
         $("go").disabled = false;
         $("btnText").textContent = "Analyze Headline";
       }
+    }
+
+    function displayAnalysisResult(headline, data) {
+      // 1. Update Gauge & Bars
+      $("cred").textContent = data.credibility;
+      $("arc").style.strokeDashoffset = 283 * (1 - data.credibility / 100);
+      $("verdict").textContent = data.credibility >= 70 ? "High Credibility" : data.credibility >= 40 ? "Caution Advised" : "High Misinformation Risk";
+
+      $("cbv").textContent = data.clickbait + "%";
+      $("cbb").style.width = data.clickbait + "%";
+
+      $("miv").textContent = data.misinfo + "%";
+      $("mib").style.width = data.misinfo + "%";
+
+      // 2. LLM Forensic Results (XSS-safe)
+      const llm = data.llm || {};
+      $("llmProviderName").textContent = llm.provider_used || "AI Reasoning";
+      $("llmVerdict").textContent = llm.verdict_summary || "Analysis completed.";
+
+      $("llmTactics").innerHTML = (llm.manipulation_tactics || []).map(t =>
+        `<span class="tactic-tag">${escapeHtml(t)}</span>`
+      ).join("") || "<em>None identified</em>";
+
+      $("llmClaims").innerHTML = (llm.claims_to_verify || []).map(c =>
+        `<li>${escapeHtml(c)}</li>`
+      ).join("") || "<li>Verify with primary sources</li>";
+
+      $("llmFactGuide").textContent = llm.fact_check_guide || "Cross-check with Reuters or AP News.";
+      $("llmRewrite").textContent = `"${llm.objective_rewrite || headline}"`;
+
+      // 3. Occlusion Highlighted Words
+      $("hl").innerHTML = (data.words || []).map(w => {
+        const a = Math.max(0, w.cb);
+        const b = Math.max(0, w.mi);
+        const weight = Math.min(1, Math.max(a, b) * 3.5);
+        const bg = a >= b ? `rgba(245, 158, 11, ${weight.toFixed(2)})` : `rgba(239, 68, 68, ${weight.toFixed(2)})`;
+        const textCol = weight > 0.45 ? "#1a0408" : "inherit";
+        return `<span style="background:${bg};color:${textCol}">${escapeHtml(w.w)}</span>`;
+      }).join(" ");
+
+      // 4. Linguistic Cues
+      $("cues").innerHTML = (data.cues || []).map(c => `
+        <div class="cue-item">
+          <span>${escapeHtml(c.name)}</span>
+          <div style="display:flex;align-items:center;">
+            <div class="cue-bar"><div style="width:${Math.round(c.value * 100)}%;"></div></div>
+            <b>${c.value}</b>
+          </div>
+        </div>
+      `).join("");
+
+      $("out").style.display = "grid";
+      $("out").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     $("go").onclick = runAnalysis;
@@ -967,6 +1503,7 @@
 
     // Initialize
     loadSettings();
+    $("historyCountBadge").textContent = getHistory().length;
   </script>
 </body>
 </html>
